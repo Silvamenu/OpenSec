@@ -1,0 +1,13 @@
+node_modules
+.next
+.git
+.github
+coverage
+*.md
+!README.md
+.env
+.env*.local
+Dockerfile
+docker-compose.yml
+.dockerignore
+src/generated

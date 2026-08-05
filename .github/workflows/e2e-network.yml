@@ -1,0 +1,24 @@
+name: E2E (rede)
+
+# Os testes que abrem conexoes reais ficam fora do CI de PR: eles dependem de
+# hosts externos e falhariam por motivos alheios ao codigo. Rodam semanalmente
+# para pegar drift — mudanca de certificado do badssl, por exemplo.
+on:
+  schedule:
+    - cron: '0 6 * * 1'
+  workflow_dispatch:
+
+jobs:
+  network:
+    name: Testes com rede
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - run: npm run test:e2e
+        env:
+          OPENSEC_E2E: '1'

@@ -1,0 +1,172 @@
+{
+  "app": {
+    "name": "OpenSec",
+    "tagline": "Check-up de segurança para o seu domínio",
+    "description": "Digite seu domínio e receba um relatório claro do que está configurado corretamente, do que falta e do impacto de cada item."
+  },
+  "nav": {
+    "scan": "Analisar",
+    "learn": "Aprender",
+    "about": "Sobre",
+    "language": "Idioma"
+  },
+  "home": {
+    "title": "Seu site está seguro?",
+    "subtitle": "Descubra em segundos. Sem cadastro, sem instalação, sem teste invasivo.",
+    "placeholder": "empresa.com.br",
+    "submit": "Analisar",
+    "analysing": "Analisando…",
+    "differentiator": {
+      "title": "Por que o OpenSec?",
+      "body": "Outras ferramentas dizem “CSP: FAIL”. O OpenSec explica o que é, por que importa para o seu negócio, quanto tempo leva para corrigir e exatamente o que colar na configuração.",
+      "point1": "Explica em vez de só apontar",
+      "point1Body": "Cada item traz impacto, tempo estimado e o trecho de configuração pronto.",
+      "point2": "Glossário contextual",
+      "point2Body": "Passe o mouse em qualquer termo técnico para ver o que significa — e o que significa no seu site.",
+      "point3": "Análise passiva",
+      "point3Body": "Nenhuma exploração, nenhum ataque. Só o que já é público ou que o próprio servidor entrega."
+    },
+    "ethics": "O OpenSec não faz pentest e não explora vulnerabilidades. Saiba exatamente o que ele faz."
+  },
+  "scan": {
+    "title": "Analisando {domain}",
+    "waiting": "Aguardando",
+    "running": "Analisando",
+    "done": "Concluído",
+    "failed": "Falhou",
+    "error": "Erro na análise",
+    "notEvaluated": "Não avaliado",
+    "notEvaluatedReason": "Esta categoria ficou fora da nota porque não foi possível medi-la.",
+    "newScan": "Analisar outro domínio",
+    "retry": "Tentar novamente"
+  },
+  "report": {
+    "score": "Nota OpenSec",
+    "categories": "Categorias",
+    "recommendations": "O que corrigir primeiro",
+    "recommendationsEmpty": "Nenhuma correção necessária nas categorias avaliadas.",
+    "notices": "Observações",
+    "evidence": "Detalhes técnicos",
+    "impact": "Impacto",
+    "howToFix": "Como corrigir",
+    "estimatedTime": "Tempo estimado",
+    "minutes": "{count} minutos",
+    "hours": "{count} h",
+    "docs": "Documentação",
+    "copy": "Copiar",
+    "copied": "Copiado",
+    "share": "Compartilhar",
+    "print": "Exportar PDF",
+    "disclaimer": "Esta nota é um retrato da configuração pública do domínio, não uma avaliação completa de segurança. Um site com nota 100 ainda pode ter falhas na aplicação."
+  },
+  "categories": {
+    "tls": "TLS",
+    "certificate": "Certificado",
+    "headers": "Cabeçalhos HTTP",
+    "cookies": "Cookies",
+    "dns": "DNS",
+    "email": "E-mail",
+    "exposure": "Exposição pública",
+    "tech": "Tecnologias",
+    "leaks": "Vazamentos",
+    "general": "Geral"
+  },
+  "analyzers": {
+    "tls": "Versões de TLS",
+    "certificate": "Certificado digital",
+    "headers": "Cabeçalhos de segurança"
+  },
+  "grade": {
+    "excellent": "Excelente",
+    "good": "Bom",
+    "fair": "Razoável",
+    "poor": "Fraco",
+    "critical": "Crítico"
+  },
+  "severity": {
+    "critical": "Crítico",
+    "high": "Alto",
+    "medium": "Médio",
+    "low": "Baixo",
+    "info": "Informativo"
+  },
+  "effort": {
+    "trivial": "Trivial",
+    "easy": "Fácil",
+    "moderate": "Moderado",
+    "involved": "Trabalhoso"
+  },
+  "glossary": {
+    "compare": "Comparar com…",
+    "comparing": "Comparando",
+    "selectSecond": "Selecione um segundo termo para ver como os dois se relacionam.",
+    "clear": "Limpar",
+    "hint": "Dica: segure Ctrl e clique em dois termos para ver como eles se correlacionam.",
+    "relation": "Relação",
+    "noRelation": "Não há relação direta conhecida entre estes dois termos.",
+    "noRelationBody": "Preferimos dizer isso a inventar uma correlação que não existe.",
+    "readMore": "Ler mais",
+    "viaPath": "Relação indireta, através de {count} passo(s)"
+  },
+  "relationKind": {
+    "mitigates": "mitiga",
+    "enables": "possibilita",
+    "depends-on": "depende de",
+    "supersedes": "substitui",
+    "weakens": "enfraquece",
+    "complements": "complementa",
+    "confused-with": "é confundido com"
+  },
+  "relationKindReversed": {
+    "mitigates": "é mitigado por",
+    "enables": "é possibilitado por",
+    "depends-on": "é requisito de",
+    "supersedes": "foi substituído por",
+    "weakens": "é enfraquecido por",
+    "complements": "é complementado por",
+    "confused-with": "é confundido com"
+  },
+  "learn": {
+    "title": "Aprender",
+    "subtitle": "Os conceitos por trás de cada verificação, explicados do zero.",
+    "search": "Buscar um conceito",
+    "noResults": "Nenhum conceito encontrado.",
+    "whatIs": "O que é",
+    "example": "Exemplo",
+    "related": "Conceitos relacionados",
+    "resources": "Materiais externos",
+    "externalLink": "Link externo",
+    "level": { "basic": "Básico", "intermediate": "Intermediário", "advanced": "Avançado" },
+    "backToIndex": "Voltar para o índice",
+    "hintCtrlClick": "Dica: segure Ctrl e clique em dois termos para ver como eles se correlacionam."
+  },
+  "about": {
+    "title": "O que o OpenSec faz — e o que não faz",
+    "doesTitle": "O que fazemos",
+    "doesNotTitle": "O que NÃO fazemos",
+    "requestsTitle": "Requisições que o scanner emite"
+  },
+  "errors": {
+    "invalid_domain": "Domínio inválido.",
+    "invalid_request": "Requisição inválida.",
+    "rate_limited": "Muitas análises seguidas. Tente novamente em {seconds} segundos.",
+    "domain_cooldown": "Este domínio foi analisado há pouco. Aguarde {seconds} segundos.",
+    "network": "Não foi possível conectar ao servidor.",
+    "generic": "Algo deu errado durante a análise.",
+    "reasons": {
+      "empty": "Digite um domínio.",
+      "ip_literal": "Endereços IP não são aceitos, apenas domínios.",
+      "internal": "Domínios internos não podem ser analisados.",
+      "bad_port": "Informe apenas o domínio, sem porta.",
+      "bad_scheme": "Apenas http e https são suportados.",
+      "has_credentials": "Credenciais na URL não são aceitas.",
+      "no_public_suffix": "Domínio sem sufixo público válido (ex.: .com, .com.br).",
+      "malformed": "Domínio inválido.",
+      "too_long": "Domínio longo demais.",
+      "bad_charset": "Domínio contém caracteres inválidos.",
+      "bad_label": "Domínio inválido.",
+      "malformed_url": "URL inválida.",
+      "unknown": "Domínio inválido."
+    }
+  }
+}

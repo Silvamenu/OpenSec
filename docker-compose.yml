@@ -1,0 +1,37 @@
+services:
+  app:
+    build: .
+    ports:
+      - '3000:3000'
+    environment:
+      NODE_ENV: production
+      # Resolvedor fixo deixa o scan reprodutivel entre ambientes.
+      OPENSEC_DNS_SERVERS: ${OPENSEC_DNS_SERVERS:-1.1.1.1,8.8.8.8}
+      OPENSEC_CONTACT_URL: ${OPENSEC_CONTACT_URL:-https://github.com/Silvamenu/OpenSec}
+    healthcheck:
+      test: ['CMD', 'wget', '-qO-', 'http://127.0.0.1:3000/api/health']
+      interval: 30s
+      timeout: 5s
+      retries: 3
+    restart: unless-stopped
+
+  # O banco entra na v1.0 (historico e usuarios). Ja fica declarado para que
+  # `docker compose --profile db up` funcione quando a ScanStore com Prisma
+  # existir — a interface ja esta pronta em src/store/index.ts.
+  db:
+    image: postgres:17-alpine
+    profiles: ['db']
+    environment:
+      POSTGRES_USER: opensec
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-opensec}
+      POSTGRES_DB: opensec
+    volumes:
+      - opensec-db:/var/lib/postgresql/data
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U opensec']
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  opensec-db:

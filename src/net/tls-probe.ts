@@ -50,6 +50,25 @@ const SERVER_SIDE_REFUSAL = new Set([
   'EPROTO',
 ]);
 
+/**
+ * Um ALERTA de TLS vem, por definicao, do outro lado da conexao: e o servidor
+ * dizendo que recusa este handshake. Enumerar os codigos um a um deixa buracos
+ * — foi assim que ERR_SSL_SSL/TLS_ALERT_HANDSHAKE_FAILURE (um servidor sem TLS
+ * 1.3) caiu em 'error' e o achado "TLS 1.3 nao habilitado" deixou de disparar,
+ * num falso negativo pego na validacao contra a rede real.
+ *
+ * Casar qualquer ALERT e mais robusto do que a lista: se o alerta chegou, houve
+ * resposta do servidor, e "sem resposta" e a unica coisa que justifica 'error'.
+ */
+export function isServerRefusal(code: string): boolean {
+  return SERVER_SIDE_REFUSAL.has(code) || /ALERT/i.test(code);
+}
+
+/** Exportado para teste: distingue "o nosso stack recusou" do resto. */
+export function isClientRefusal(code: string): boolean {
+  return CLIENT_SIDE_REFUSAL.has(code);
+}
+
 interface ProbeOptions {
   host: string;
   ip: string;
@@ -151,7 +170,7 @@ function connectOnce(
         finish({ support: 'untested', detail: code });
         return;
       }
-      if (SERVER_SIDE_REFUSAL.has(code)) {
+      if (isServerRefusal(code)) {
         finish({ support: 'unsupported', detail: code });
         return;
       }

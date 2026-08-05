@@ -5,10 +5,12 @@ import type { ScanReport } from '@/core/types';
 import type { Locale } from '@/i18n/routing';
 import { getFindingContent, renderCopy } from '@/knowledge';
 import { isFindingId } from '@/knowledge/meta';
-import { gradeFor, bar } from '@/scoring/grade';
+import { gradeFor } from '@/scoring/grade';
+import { ProgressMeter } from './Meter';
 import { ScoreGauge } from './ScoreGauge';
 import { CategoryCard } from './CategoryCard';
 import { RecommendationCard } from './RecommendationCard';
+import { TechnicalDetails } from './TechnicalDetails';
 import { RichText } from '@/components/learn/RichText';
 
 /**
@@ -41,9 +43,7 @@ export function ReportView(props: { report: ScanReport }) {
             {report.displayDomain}
           </h1>
           {report.overallScore !== null && (
-            <div className="text-accent mt-2 font-mono text-sm" aria-hidden>
-              {bar(report.overallScore, 16)}
-            </div>
+            <ProgressMeter score={report.overallScore} showTicks className="mt-3 max-w-sm" />
           )}
           <p className="text-fg-subtle mt-3 font-mono text-xs">
             {new Date(report.finishedAt).toLocaleString(locale)} ·{' '}
@@ -109,6 +109,10 @@ export function ReportView(props: { report: ScanReport }) {
           </div>
         )}
       </section>
+
+      {/* Evidencia bruta: o IP sondado e a cifra negociada tornam cada achado
+          reproduzivel com openssl, em vez de exigir confianca no scanner. */}
+      <TechnicalDetails results={report.results} />
     </div>
   );
 }

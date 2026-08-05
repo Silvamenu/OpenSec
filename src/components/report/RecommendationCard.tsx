@@ -43,9 +43,11 @@ export function RecommendationCard(props: {
           </span>
           <div>
             <h3 className="text-fg font-medium">{renderCopy(content.title, finding.params)}</h3>
-            <p className="text-fg-muted mt-1 text-sm">
-              {renderCopy(content.what, finding.params)}
-            </p>
+            {/* `what` tambem carrega marcacao [[conceito|texto]]. Renderizar com
+                renderCopy puro fazia a marcacao vazar crua para a tela. */}
+            <div className="text-fg-muted mt-1 text-sm">
+              <RichText>{renderCopy(content.what, finding.params)}</RichText>
+            </div>
           </div>
         </div>
 

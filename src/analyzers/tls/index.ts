@@ -6,6 +6,15 @@ export interface TlsData {
   negotiatedCiphers: string[];
   /** True quando nosso proprio OpenSSL impediu testar alguma versao legada. */
   hasUntested: boolean;
+  /**
+   * IP efetivamente sondado.
+   *
+   * Sem isto o relatorio afirma "este dominio aceita TLS 1.0" sem dizer QUEM
+   * respondeu. Dominios grandes atendem por dezenas de endpoints anycast com
+   * configuracoes diferentes, e o resultado varia conforme a origem da consulta
+   * — registrar o IP e o que torna o achado reproduzivel por quem le.
+   */
+  resolvedIp: string | null;
 }
 
 function findingFor(id: keyof typeof FINDING_META, params?: Record<string, string>): Finding {
@@ -36,6 +45,11 @@ export const tlsAnalyzer: Analyzer<TlsData> = {
     const startedAt = Date.now();
     const versions = await ctx.tls.probeVersions();
 
+    // Consulta ja resolvida e cacheada pelo CachingResolver durante a sondagem,
+    // entao isto nao gasta uma query nova do orcamento.
+    const answer = await ctx.dns.a(ctx.domain);
+    const resolvedIp = answer.kind === 'ok' ? (answer.records[0] ?? null) : null;
+
     const by = (v: string): TlsVersionResult | undefined => versions.find((r) => r.version === v);
     const tls10 = by('TLSv1');
     const tls11 = by('TLSv1.1');
@@ -58,7 +72,7 @@ export const tlsAnalyzer: Analyzer<TlsData> = {
         status: 'error',
         score: null,
         findings: [],
-        data: { versions, negotiatedCiphers, hasUntested },
+        data: { versions, negotiatedCiphers, hasUntested, resolvedIp },
         error: {
           code: 'TLS_UNREACHABLE',
           message: versions[0]?.detail ?? 'Nao foi possivel completar o handshake TLS.',
@@ -98,7 +112,7 @@ export const tlsAnalyzer: Analyzer<TlsData> = {
       status: score >= 90 ? 'ok' : score >= 60 ? 'warn' : 'fail',
       score,
       findings,
-      data: { versions, negotiatedCiphers, hasUntested },
+      data: { versions, negotiatedCiphers, hasUntested, resolvedIp },
       durationMs: Date.now() - startedAt,
     };
   },

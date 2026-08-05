@@ -57,7 +57,25 @@
     "copied": "Copied",
     "share": "Share",
     "print": "Export PDF",
-    "disclaimer": "This score is a snapshot of the domain's public configuration, not a complete security assessment. A site scoring 100 can still have application-level flaws."
+    "disclaimer": "This score is a snapshot of the domain's public configuration, not a complete security assessment. A site scoring 100 can still have application-level flaws.",
+    "technical": "Technical evidence",
+    "tlsVersions": "TLS versions",
+    "endpoint": "Probed endpoint",
+    "issuer": "Issuer",
+    "subject": "Issued to",
+    "signature": "Signature",
+    "key": "Key",
+    "expiresIn": "Expires in",
+    "chain": "Certificates in chain",
+    "sans": "Covered domains",
+    "days": "{count} days",
+    "reproduce": "Verify it yourself: openssl s_client -connect <endpoint>:443 -servername <domain> -tls1",
+    "support": {
+      "supported": "accepted",
+      "unsupported": "refused",
+      "untested": "not tested",
+      "error": "no response"
+    }
   },
   "categories": {
     "tls": "TLS",
@@ -136,7 +154,11 @@
     "related": "Related concepts",
     "resources": "External material",
     "externalLink": "External link",
-    "level": { "basic": "Basic", "intermediate": "Intermediate", "advanced": "Advanced" },
+    "level": {
+      "basic": "Basic",
+      "intermediate": "Intermediate",
+      "advanced": "Advanced"
+    },
     "backToIndex": "Back to index",
     "hintCtrlClick": "Tip: hold Ctrl and click two terms to see how they correlate."
   },

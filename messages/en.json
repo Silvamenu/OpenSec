@@ -1,0 +1,172 @@
+{
+  "app": {
+    "name": "OpenSec",
+    "tagline": "A security check-up for your domain",
+    "description": "Enter your domain and get a clear report of what is configured correctly, what is missing, and what each item means."
+  },
+  "nav": {
+    "scan": "Scan",
+    "learn": "Learn",
+    "about": "About",
+    "language": "Language"
+  },
+  "home": {
+    "title": "Is your site secure?",
+    "subtitle": "Find out in seconds. No sign-up, no install, no intrusive testing.",
+    "placeholder": "company.com",
+    "submit": "Scan",
+    "analysing": "Scanning…",
+    "differentiator": {
+      "title": "Why OpenSec?",
+      "body": "Other tools say “CSP: FAIL”. OpenSec explains what it is, why it matters to your business, how long the fix takes, and exactly what to paste into your config.",
+      "point1": "It explains, not just flags",
+      "point1Body": "Every item carries impact, estimated time, and a ready-to-paste configuration snippet.",
+      "point2": "Contextual glossary",
+      "point2Body": "Hover any technical term to see what it means — and what it means on your site.",
+      "point3": "Passive analysis",
+      "point3Body": "No exploitation, no attacks. Only what is already public or served by the server itself."
+    },
+    "ethics": "OpenSec does not run pentests and does not exploit vulnerabilities. See exactly what it does."
+  },
+  "scan": {
+    "title": "Scanning {domain}",
+    "waiting": "Waiting",
+    "running": "Scanning",
+    "done": "Done",
+    "failed": "Failed",
+    "error": "Scan error",
+    "notEvaluated": "Not evaluated",
+    "notEvaluatedReason": "This category was excluded from the score because it could not be measured.",
+    "newScan": "Scan another domain",
+    "retry": "Try again"
+  },
+  "report": {
+    "score": "OpenSec Score",
+    "categories": "Categories",
+    "recommendations": "Fix these first",
+    "recommendationsEmpty": "No fixes needed in the evaluated categories.",
+    "notices": "Notes",
+    "evidence": "Technical details",
+    "impact": "Impact",
+    "howToFix": "How to fix",
+    "estimatedTime": "Estimated time",
+    "minutes": "{count} minutes",
+    "hours": "{count} h",
+    "docs": "Documentation",
+    "copy": "Copy",
+    "copied": "Copied",
+    "share": "Share",
+    "print": "Export PDF",
+    "disclaimer": "This score is a snapshot of the domain's public configuration, not a complete security assessment. A site scoring 100 can still have application-level flaws."
+  },
+  "categories": {
+    "tls": "TLS",
+    "certificate": "Certificate",
+    "headers": "HTTP headers",
+    "cookies": "Cookies",
+    "dns": "DNS",
+    "email": "Email",
+    "exposure": "Public exposure",
+    "tech": "Technologies",
+    "leaks": "Breaches",
+    "general": "General"
+  },
+  "analyzers": {
+    "tls": "TLS versions",
+    "certificate": "Digital certificate",
+    "headers": "Security headers"
+  },
+  "grade": {
+    "excellent": "Excellent",
+    "good": "Good",
+    "fair": "Fair",
+    "poor": "Poor",
+    "critical": "Critical"
+  },
+  "severity": {
+    "critical": "Critical",
+    "high": "High",
+    "medium": "Medium",
+    "low": "Low",
+    "info": "Info"
+  },
+  "effort": {
+    "trivial": "Trivial",
+    "easy": "Easy",
+    "moderate": "Moderate",
+    "involved": "Involved"
+  },
+  "glossary": {
+    "compare": "Compare with…",
+    "comparing": "Comparing",
+    "selectSecond": "Pick a second term to see how the two relate.",
+    "clear": "Clear",
+    "hint": "Tip: hold Ctrl and click two terms to see how they correlate.",
+    "relation": "Relationship",
+    "noRelation": "There is no known direct relationship between these two terms.",
+    "noRelationBody": "We would rather say so than invent a correlation that does not exist.",
+    "readMore": "Read more",
+    "viaPath": "Indirect relationship, through {count} step(s)"
+  },
+  "relationKind": {
+    "mitigates": "mitigates",
+    "enables": "enables",
+    "depends-on": "depends on",
+    "supersedes": "supersedes",
+    "weakens": "weakens",
+    "complements": "complements",
+    "confused-with": "is confused with"
+  },
+  "relationKindReversed": {
+    "mitigates": "is mitigated by",
+    "enables": "is enabled by",
+    "depends-on": "is required by",
+    "supersedes": "was superseded by",
+    "weakens": "is weakened by",
+    "complements": "is complemented by",
+    "confused-with": "is confused with"
+  },
+  "learn": {
+    "title": "Learn",
+    "subtitle": "The concepts behind each check, explained from scratch.",
+    "search": "Search a concept",
+    "noResults": "No concepts found.",
+    "whatIs": "What it is",
+    "example": "Example",
+    "related": "Related concepts",
+    "resources": "External material",
+    "externalLink": "External link",
+    "level": { "basic": "Basic", "intermediate": "Intermediate", "advanced": "Advanced" },
+    "backToIndex": "Back to index",
+    "hintCtrlClick": "Tip: hold Ctrl and click two terms to see how they correlate."
+  },
+  "about": {
+    "title": "What OpenSec does — and does not do",
+    "doesTitle": "What we do",
+    "doesNotTitle": "What we do NOT do",
+    "requestsTitle": "Requests the scanner makes"
+  },
+  "errors": {
+    "invalid_domain": "Invalid domain.",
+    "invalid_request": "Invalid request.",
+    "rate_limited": "Too many scans in a row. Try again in {seconds} seconds.",
+    "domain_cooldown": "This domain was scanned recently. Wait {seconds} seconds.",
+    "network": "Could not reach the server.",
+    "generic": "Something went wrong during the scan.",
+    "reasons": {
+      "empty": "Enter a domain.",
+      "ip_literal": "IP addresses are not accepted, only domains.",
+      "internal": "Internal domains cannot be scanned.",
+      "bad_port": "Enter the domain only, without a port.",
+      "bad_scheme": "Only http and https are supported.",
+      "has_credentials": "Credentials in the URL are not accepted.",
+      "no_public_suffix": "Domain has no valid public suffix (e.g. .com, .co.uk).",
+      "malformed": "Invalid domain.",
+      "too_long": "Domain is too long.",
+      "bad_charset": "Domain contains invalid characters.",
+      "bad_label": "Invalid domain.",
+      "malformed_url": "Invalid URL.",
+      "unknown": "Invalid domain."
+    }
+  }
+}

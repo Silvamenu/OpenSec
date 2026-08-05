@@ -57,7 +57,25 @@
     "copied": "Copiado",
     "share": "Compartilhar",
     "print": "Exportar PDF",
-    "disclaimer": "Esta nota é um retrato da configuração pública do domínio, não uma avaliação completa de segurança. Um site com nota 100 ainda pode ter falhas na aplicação."
+    "disclaimer": "Esta nota é um retrato da configuração pública do domínio, não uma avaliação completa de segurança. Um site com nota 100 ainda pode ter falhas na aplicação.",
+    "technical": "Evidência técnica",
+    "tlsVersions": "Versões de TLS",
+    "endpoint": "Endpoint sondado",
+    "issuer": "Emissor",
+    "subject": "Emitido para",
+    "signature": "Assinatura",
+    "key": "Chave",
+    "expiresIn": "Expira em",
+    "chain": "Certificados na cadeia",
+    "sans": "Domínios cobertos",
+    "days": "{count} dias",
+    "reproduce": "Confira você mesmo: openssl s_client -connect <endpoint>:443 -servername <domínio> -tls1",
+    "support": {
+      "supported": "aceito",
+      "unsupported": "recusado",
+      "untested": "não testado",
+      "error": "sem resposta"
+    }
   },
   "categories": {
     "tls": "TLS",
@@ -136,7 +154,11 @@
     "related": "Conceitos relacionados",
     "resources": "Materiais externos",
     "externalLink": "Link externo",
-    "level": { "basic": "Básico", "intermediate": "Intermediário", "advanced": "Avançado" },
+    "level": {
+      "basic": "Básico",
+      "intermediate": "Intermediário",
+      "advanced": "Avançado"
+    },
     "backToIndex": "Voltar para o índice",
     "hintCtrlClick": "Dica: segure Ctrl e clique em dois termos para ver como eles se correlacionam."
   },

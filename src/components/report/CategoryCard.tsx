@@ -1,6 +1,6 @@
 import { useTranslations } from 'next-intl';
 import type { CategoryScore } from '@/core/types';
-import { bar } from '@/scoring/grade';
+import { SegmentedMeter } from './Meter';
 import { Stars } from './ScoreGauge';
 import { cn } from '@/lib/cn';
 
@@ -48,12 +48,7 @@ export function CategoryCard(props: { category: CategoryScore }) {
             <span className="text-fg text-2xl font-semibold tabular-nums">{score}</span>
             <Stars count={category.stars} />
           </div>
-          <div
-            className={cn('mt-2 font-mono text-xs', STATUS_COLOR[category.status])}
-            aria-hidden
-          >
-            {bar(score, 10)}
-          </div>
+          <SegmentedMeter score={score} segments={14} className="mt-3" aria-hidden />
         </>
       )}
     </div>
